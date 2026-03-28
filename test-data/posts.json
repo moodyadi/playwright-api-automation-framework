@@ -1,0 +1,9 @@
+{
+  "validPostIds": [1, 2, 5, 10, 50, 100],
+  "invalidIds":   [-1, 0, 99999],
+  "requiredFields": ["id", "userId", "title", "body"],
+  "boundaryTitles": [
+    { "title": "A",                                    "expected": 201, "label": "single char title"  },
+    { "title": "Valid post title for boundary test",   "expected": 201, "label": "normal title"       }
+  ]
+}

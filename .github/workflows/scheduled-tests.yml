@@ -1,0 +1,46 @@
+# ════════════════════════════════════════════════════════════════════
+#  Nightly Regression — runs daily at 1 AM IST (7:30 PM UTC)
+#  Catches environment drift, data changes, and third-party issues.
+# ════════════════════════════════════════════════════════════════════
+name: Nightly Regression
+
+on:
+  schedule:
+    - cron: '30 19 * * *'   # 1:00 AM IST every night
+  workflow_dispatch:         # allow manual trigger
+
+jobs:
+  nightly:
+    name: Full Nightly Suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install
+        run: npm ci && npx playwright install --with-deps chromium
+
+      - name: Run all suites
+        env:
+          BASE_URL: ${{ secrets.BASE_URL || 'https://jsonplaceholder.typicode.com' }}
+          CI: true
+        run: npx playwright test --reporter=list,junit,html
+
+      - name: Upload nightly report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-report-${{ github.run_id }}
+          path: reports/
+          retention-days: 7
+
+      # Notify on failure — wire up to Slack/email in real projects
+      - name: Notify on failure
+        if: failure()
+        run: |
+          echo "❌ Nightly regression FAILED — check the report artifact"
+          echo "Run ID: ${{ github.run_id }}"

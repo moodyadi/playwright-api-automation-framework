@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target":         "ES2022",
+    "module":         "commonjs",
+    "lib":            ["ES2022"],
+    "strict":         true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "outDir":         "./dist",
+    "rootDir":        "./",
+    "baseUrl":        "./",
+    "paths": {
+      "@clients/*":  ["src/api/clients/*"],
+      "@models/*":   ["src/api/models/*"],
+      "@helpers/*":  ["src/helpers/*"],
+      "@fixtures":   ["src/fixtures/index"],
+      "@config/*":   ["config/*"]
+    }
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}
